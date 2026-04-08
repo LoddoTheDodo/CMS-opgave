@@ -1,0 +1,17 @@
+{
+  "name": "docker-headless-frontend",
+  "version": "1.0.0",
+  "description": "Docker-baseret headless WordPress React frontend",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "@vitejs/plugin-react": "^4.0.0"
+  }
+}

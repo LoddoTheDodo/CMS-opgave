@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # MySQL database
+  database:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_DATABASE: wordpress_db
+      MYSQL_USER: wp_bruger
+      MYSQL_PASSWORD: wp_adgangskode
+      MYSQL_ROOT_PASSWORD: root_adgangskode
+    volumes:
+      - db_data:/var/lib/mysql
+
+  # WordPress med REST API aktiveret
+  wordpress:
+    image: wordpress:latest
+    restart: always
+    depends_on:
+      - database
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: database:3306
+      WORDPRESS_DB_NAME: wordpress_db
+      WORDPRESS_DB_USER: wp_bruger
+      WORDPRESS_DB_PASSWORD: wp_adgangskode
+    volumes:
+      - wp_data:/var/www/html
+
+  # React frontend (headless)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - wordpress
+    environment:
+      - VITE_WP_API=http://localhost:8080/wp-json/wp/v2
+
+volumes:
+  db_data:
+  wp_data:
